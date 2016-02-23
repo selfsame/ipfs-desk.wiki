@@ -1,11 +1,35 @@
-## IPFS as a code repository
+# IPFS as a code repository
 
-Imagining a code repository with minimal specification built directly with IPFS.  (looking at clojure but assuming anything) Publishing small pieces of code (think individual functions) is desirable. Larger libraries are built from immutable links.  IPFS DAGs serve the same purpose as namespaces and relative links.
+Imagining a code repository with minimal specification built directly with IPFS.  (looking at clojure but assuming anything) Publishing small pieces of code (think individual functions) is desirable. Larger libraries are built from DAG trees populated with named file links. This is an easy drop-in for namespaces / modules.
 
-* The reader (pre-reader) resolves IPFS links.
+## Reading linked code
+* Files should specify their encoding and any meta info for parsing the included links.
+* A generic recursive reader could easily construct a naive de-linked file.
+* How languages integrate linked code is a good question
+  * We want to preserve links in our working code, while being able to view/edit the resolved code.
+  * Each language will have it's own considerations as to how the linked code is stored and referred.
 
-### Separation of code and metadata
-* Files should specify their encoding
+### Change how we edit code?
+* Novel textual editing could attack the integration question from the bottom.
+  * The editor manages the linked structure for the user. 
+  * An expanded version is maintained for your language to run.
+  * Fast universal readers could be integrated into langs and transform linked repositories.
+* A smart editor would display a link as a demarcated section of inline code
+  * Wouldn't need to be cached.
+  * User edits a linked section, prompting the editor to:
+    * begin keeping a local pinned file.
+    * when saving edits, `ipfs add` the new file and update project links updated.
+    * allow for reference management, perhaps the user only wants to edit a link for a subsection of usages.
+  * Editor could provide organizational tools for navigating these new types of files.
+    * linked code lives "outside" of the traditional project structure
+      * a second project inspector could show links and visualize their usage relations alongside traditional files
+      * relevant linked code displayed as an overlay on top of tabbed text files 
+        * (early versions of lighttable had UI for compact code blocks, also see blenders node editor)
+        * a culture of granular code parts would compliment this
+
+
+
+## Separation of code and metadata
 * how meta-data is associated with files is a good question
   * perhaps users will curate third party meta stores for well established code 
     * you search popular data stores by the file link to find documentation/authorship/etc.
