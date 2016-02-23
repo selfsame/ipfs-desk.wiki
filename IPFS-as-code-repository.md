@@ -22,4 +22,6 @@ When you publish code, it would be desirable to minify it with a standard algori
 * Reader would apply meta data and whitespace/indentation
 * larger blocks of code could be automatically broken up
 
+### clumsy cljs macro
+
 ![ipfs-orbit3](https://cloud.githubusercontent.com/assets/2467644/13242673/36339bf6-d9c5-11e5-9492-287a66759d2a.gif)
