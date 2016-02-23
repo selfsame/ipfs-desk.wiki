@@ -13,8 +13,9 @@ Packages are built from DAG trees populated with named file links. This is an ea
 A more exciting idea is assuming that IPFS links are valid in any file. 
 
 ```clj
-(def cow-talk QmPki1KPEa59Xwyw3uUJ232t77DQ8QRVzJcRkUgcy1Wq9t)
-(cow-talk "\Qmb9ENuatepEEBuvgi3pzmuVqYUDVhEKQsXoNeA9vpeG8H\")
+(def cowsay QmPki1KPEa59Xwyw3uUJ232t77DQ8QRVzJcRkUgcy1Wq9t)
+
+(cowsay QmTp2hEo8eXRp6wg7jXv1BLCMh5a4F3B7buAUZNZUu772j)
 ``` 
 ## Reading linked code
 * Files should specify their encoding and any meta info for parsing the included links.
