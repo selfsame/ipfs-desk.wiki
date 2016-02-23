@@ -1,7 +1,21 @@
-# IPFS as a code repository
+# IPFS links in source code
 
-Imagining a code repository with minimal specification built directly with IPFS.  (looking at clojure but assuming anything) Publishing small pieces of code (think individual functions) is desirable. Larger libraries are built from DAG trees populated with named file links. This is an easy drop-in for namespaces / modules.
+## IPFS as a repository
 
+IPFS could replace existing code repositories. I'm looking at `clojure` and `node.js` but assume any language that has tooling for remote repositories could easily be adapted to use IPFS.  The nature of IPFS content addressing makes package signing and credentials a non issue.
+
+To work with existing repository schemes, I assume usable links would have to provide the language specific package structure. Publishing small pieces of code (think individual functions) that are combined into these packages would be desirable.
+
+Packages are built from DAG trees populated with named file links. This is an easy drop-in for namespaces / modules.
+
+## IPFS links everywhere
+
+A more exciting idea is assuming that IPFS links are valid in any file. 
+
+```clj
+(def cow-talk QmPki1KPEa59Xwyw3uUJ232t77DQ8QRVzJcRkUgcy1Wq9t)
+(cow-talk "\Qmb9ENuatepEEBuvgi3pzmuVqYUDVhEKQsXoNeA9vpeG8H\")
+``` 
 ## Reading linked code
 * Files should specify their encoding and any meta info for parsing the included links.
 * A generic recursive reader could easily construct a naive de-linked file.
