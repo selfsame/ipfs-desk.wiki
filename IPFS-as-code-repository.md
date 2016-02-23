@@ -13,7 +13,7 @@ Packages are built from DAG trees populated with named file links. This is an ea
 A more exciting idea is assuming that IPFS links are valid in any file. 
 
 ```clj
-(def cowsay QmPki1KPEa59Xwyw3uUJ232t77DQ8QRVzJcRkUgcy1Wq9t)
+(def cowsay Qmb9ENuatepEEBuvgi3pzmuVqYUDVhEKQsXoNeA9vpeG8H)
 
 (cowsay QmTp2hEo8eXRp6wg7jXv1BLCMh5a4F3B7buAUZNZUu772j)
 ``` 
