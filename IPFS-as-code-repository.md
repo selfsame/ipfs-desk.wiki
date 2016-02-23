@@ -2,11 +2,13 @@
 
 ## IPFS as a repository
 
-IPFS could replace existing code repositories. I'm looking at `clojure` and `node.js` but assume any language that has tooling for remote repositories could easily be adapted to use IPFS.  The nature of IPFS content addressing makes package signing and credentials a non issue.
+IPFS could replace existing code repositories. I'm looking at `clojure` and `node.js` but assume any language that has tooling for remote repositories could easily be adapted to use IPFS.
 
-To work with existing repository schemes, I assume usable links would have to provide the language specific package structure. Publishing small pieces of code (think individual functions) that are combined into these packages would be desirable.
+To work with existing repository schemes, I assume usable links would have to provide a bare minimum of the language specific package structure. Publishing small pieces of code (think individual functions) that are combined into these packages would be desirable, and can be remixed into new libraries ad infinitum.
 
-Packages are built from DAG trees populated with named file links. This is an easy drop-in for namespaces / modules.
+Packages are DAG structures populated with named file links. This is an easy drop-in for the relative path linking in namespaces / modules.
+
+
 
 ## IPFS links everywhere
 
