@@ -12,13 +12,25 @@ Packages are DAG structures populated with named file links. This is an easy dro
 
 ## IPFS links everywhere
 
-A more exciting idea is assuming that IPFS links are valid in any file. 
+A more exciting idea is to recognize that IPFS links inside of files are a declaration in themselves. 
+
+Consider HTML. It's the most linkable file type we have, and there are a lot of vectors for IPFS to join in. (`href` and `src` urls, html includes, css `@import`s, js whatever-it-wants. 
+
+### But what if we, you know, just put links *anywhere*? 
+
+Naked IPFS links on top of the `html`|`css`|`js`|`svg` with no regards for specified boundaries because they are the first thing to resolve.
+
+> You'd be surprised how fast it is to render a large page by setting `innerHTML`
+
+###
 
 ```clj
 (def cowsay Qmb9ENuatepEEBuvgi3pzmuVqYUDVhEKQsXoNeA9vpeG8H)
 
 (cowsay QmTp2hEo8eXRp6wg7jXv1BLCMh5a4F3B7buAUZNZUu772j)
 ``` 
+
+
 ## Reading linked code
 * Files should specify their encoding and any meta info for parsing the included links.
 * A generic recursive reader could easily construct a naive de-linked file.
